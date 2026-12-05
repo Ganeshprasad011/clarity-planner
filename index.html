@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clarity — Calm planning for clearer days</title>
+  <meta name="description" content="Clarity is a calm, professional planner for tasks, reminders and commitments. Organise your schedule and plan with your voice." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+      <a href="#top" class="brand" aria-label="Clarity home">Clarity<span class="brand-mark">®</span></a>
+
+      <div class="header-actions">
+        <button class="aura-pill" id="auraPill" title="Your aura points — open profile">
+          <span class="aura-pill-dot" aria-hidden="true"></span>
+          <span id="auraPoints">0</span>
+          <span class="aura-pill-label">aura</span>
+        </button>
+        <button class="profile-avatar" id="profileBtn" aria-label="Open your profile" title="Your profile">
+          <span id="headerAvatar">✦</span>
+        </button>
+        <button class="icon-btn" id="settingsBtn" title="Assistant settings" aria-label="Assistant settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        </button>
+        <button class="btn-dark" data-view-link="planner">Get started <span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
+
+    <!-- ================= SECTION TABS ================= -->
+    <nav class="section-tabs" id="sectionTabs" aria-label="Planner sections">
+      <button data-view="planner" class="active">Overview</button>
+      <button data-view="reminders">Reminders</button>
+      <button data-view="pending">Pending</button>
+      <button data-view="study">Study</button>
+      <button data-view="review">Review</button>
+      <button data-view="community">Community</button>
+      <button data-view="wellbeing">Personal space</button>
+      <button data-view="profile">Profile</button>
+      <button data-view="upcoming">Upcoming</button>
+    </nav>
+
+    <!-- ================= CURRENT STATUS ================= -->
+    <div class="now-bar" id="nowBar" aria-live="polite">
+      <span class="now-dot" id="nowDot" aria-hidden="true"></span>
+      <div class="now-main">
+        <span class="now-label">Current activity</span>
+        <strong id="nowText">All clear — add a task to get started.</strong>
+      </div>
+      <span class="now-aura" id="nowAura">Calm</span>
+    </div>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="compass" aria-hidden="true">
+        <svg viewBox="0 0 140 140">
+          <defs>
+            <path id="ringPath" d="M70,70 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0" />
+          </defs>
+          <g class="ring-text">
+            <text>
+              <textPath href="#ringPath" startOffset="0">MORE FOCUSED · MORE PRESENT · MORE FOCUSED · MORE PRESENT · </textPath>
+            </text>
+          </g>
+          <g class="compass-star">
+            <path d="M70 44 L75 65 L96 70 L75 75 L70 96 L65 75 L44 70 L65 65 Z" />
+            <circle cx="70" cy="70" r="3.2" />
+          </g>
+        </svg>
+      </div>
+
+      <p class="eyebrow center" id="heroGreeting">Good evening</p>
+      <h1 class="hero-quote">
+        <span id="heroQuoteText">Start where you are.<br /><em>Use what you have.</em></span>
+      </h1>
+      <p class="hero-quote-by" id="heroQuoteBy">— Arthur Ashe</p>
+      <button class="hero-quote-next" id="heroQuoteNext" type="button" aria-label="Show another quote">
+        Another quote <span aria-hidden="true">↻</span>
+      </button>
+      <p class="hero-sub">
+        Clarity helps you capture tasks, organise your commitments,
+        and stay focused — all in one calm, beautiful space.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn-dark lg" data-scroll="planner">Get started <span aria-hidden="true">→</span></button>
+        <button class="btn-ghost lg" id="heroVoice">
+          <span class="pulse-dot" aria-hidden="true"></span> Talk to Nova
+        </button>
+      </div>
+
+      <!-- Floating feature cards -->
+      <div class="float-card float-focus" aria-hidden="true">
+        <span class="float-icon icon-green">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="4"/></svg>
+        </span>
+        <strong>Focus</strong>
+        <span>Deep work, bigger results.</span>
+      </div>
+
+      <div class="float-card float-plan" aria-hidden="true">
+        <span class="float-icon icon-orange">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+        </span>
+        <strong>Plan</strong>
+        <span>Turn ideas into action.</span>
+      </div>
+
+      <div class="float-card float-notes" aria-hidden="true">
+        <span class="float-icon icon-blue">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 10h16M4 15h10"/></svg>
+        </span>
+        <strong>Capture</strong>
+        <span>Ideas, anytime, anywhere.</span>
+      </div>
+
+      <div class="hero-proof">
+        <div class="avatars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <p>Built for students, professionals<br />and independent creators.</p>
+      </div>
+
+      <p class="hero-side-note" aria-hidden="true">Less chaos.<br />More clarity.</p>
+    </section>
+
+    <!-- ================= PLANNER ================= -->
+    <main class="workspace" id="workspace">
+      <section class="panel view" id="planner" data-view-panel="planner">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l2 2 4-4"/><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4"/></svg>
+            </span>
+            <div>
+              <p class="eyebrow">Your workspace</p>
+              <h2>Plan with clarity</h2>
+              <p class="panel-sub">Create tasks, set priorities and keep every deadline in view.</p>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong id="statActive">0</strong><span>Active tasks</span></div>
+            <div class="stat"><strong id="statWeek">0</strong><span>Due this week</span></div>
+            <div class="stat"><strong id="statDone">0%</strong><span>Completion</span></div>
+            <div class="stat stat-aura"><strong id="statAura">Calm</strong><span>Today's aura</span></div>
+          </div>
+        </div>
+
+        <div class="planner-grid">
+          <!-- Add task -->
+          <form class="card task-form" id="taskForm" autocomplete="off">
+            <div class="form-title-row">
+              <h3>Add a task</h3>
+              <span class="form-badge" id="editBadge" hidden>Editing</span>
+            </div>
+
+            <label class="field">
+              <span>Task title</span>
+              <input id="fTitle" required maxlength="120" placeholder="e.g. Prepare the quarterly report" />
+            </label>
+
+            <label class="field">
+              <span>Notes <em>optional</em></span>
+              <textarea id="fNotes" rows="2" maxlength="300" placeholder="Add any useful details"></textarea>
+            </label>
+
+            <div class="grid-2">
+              <label class="field">
+                <span>Priority</span>
+                <select id="fPriority">
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Category</span>
+                <select id="fCategory">
+                  <option value="work">Work</option>
+                  <option value="personal">Personal</option>
+                  <option value="study">Study</option>
+                  <option value="health">Health</option>
+                  <option value="finance">Finance</option>
+                  <option value="other">Other</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid-2">
+              <label class="field">
+                <span>Urgency level</span>
+                <select id="fUrgency">
+                  <option value="low">Low</option>
+                  <option value="normal" selected>Normal</option>
+                  <option value="high">High</option>
+                  <option value="critical">Critical</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Commitment type</span>
+                <select id="fMode">
+                  <option value="mandatory">Mandatory</option>
+                  <option value="interruptible" selected>Interruptible</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid-2">
+              <label class="field">
+                <span>Due date</span>
+                <input type="date" id="fDue" />
+              </label>
+              <label class="field">
+                <span>Reminder time</span>
+                <input type="time" id="fTime" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Estimated duration <em>minutes</em></span>
+              <input type="number" id="fDuration" min="5" max="600" step="5" placeholder="25" />
+            </label>
+
+            <button type="submit" class="btn-dark w-full" id="formSubmit">Add task</button>
+            <button type="button" class="link-btn" id="cancelEdit" hidden>Cancel edit</button>
+          </form>
+
+          <!-- Task list -->
+          <div class="card task-list-card">
+            <div class="list-toolbar">
+              <div class="filters" id="filters" role="tablist" aria-label="Filter tasks by category">
+                <button data-cat="all" class="active" role="tab">All</button>
+                <button data-cat="work" role="tab">Work</button>
+                <button data-cat="personal" role="tab">Personal</button>
+                <button data-cat="study" role="tab">Study</button>
+                <button data-cat="health" role="tab">Health</button>
+                <button data-cat="finance" role="tab">Finance</button>
+                <button data-cat="other" role="tab">Other</button>
+              </div>
+            </div>
+
+            <button type="button" class="date-filter" id="clearDateFilter" aria-label="Clear the date filter" hidden></button>
+
+            <div class="task-list" id="taskList"></div>
+
+            <div class="empty" id="taskEmpty">
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l2 2 4-4"/><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4"/></svg>
+              </div>
+              <p>No tasks here yet.</p>
+              <span>Add your first task or ask the assistant to create one.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= REMINDERS ================= -->
+      <section class="panel view" id="reminders" data-view-panel="reminders">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+            </span>
+            <div>
+              <p class="eyebrow">Stay on track</p>
+              <h2>Reminders</h2>
+              <p class="panel-sub">Everything due soon, in one clear view.</p>
+            </div>
+          </div>
+          <button class="btn-ghost" id="enableNotifications">Enable notifications</button>
+        </div>
+
+        <div class="week-strip" id="weekStrip" aria-label="This week"></div>
+
+        <div class="card reminders-card">
+          <div class="reminders-head">
+            <h3>Due soon</h3>
+            <span class="muted" id="dueSoonCount">Nothing scheduled</span>
+          </div>
+          <div id="reminderList" class="reminder-list"></div>
+        </div>
+      </section>
+
+      <!-- ================= PENDING ================= -->
+      <section class="panel view" id="pending" data-view-panel="pending">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="17" r="4"/><path d="M18 15.5v1.7l1.1.7"/></svg>
+            </span>
+            <div>
+              <p class="eyebrow">Still open</p>
+              <h2>Pending tasks</h2>
+              <p class="panel-sub">Every open item, sorted by what needs you first.</p>
+            </div>
+          </div>
+          <span class="muted" id="pendingCount">Nothing pending</span>
+        </div>
+
+        <div class="pending-toolbar">
+          <div class="filters" id="pendingFilters" role="tablist" aria-label="Filter pending tasks by commitment type">
+            <button data-mode="all" class="active" role="tab">All pending</button>
+            <button data-mode="mandatory" role="tab">Mandatory</button>
+            <button data-mode="interruptible" role="tab">Interruptible</button>
+          </div>
+        </div>
+
+        <div class="pending-list" id="pendingList"></div>
+      </section>
+
+      <!-- ================= STUDY MODE ================= -->
+      <section class="panel view" id="study" data-view-panel="study">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/><path d="M9 7h7M9 10.5h5"/></svg>
+            </span>
+            <div>
+              <p class="eyebrow">Deep focus</p>
+              <h2>Study mode</h2>
+              <p class="panel-sub">Preset focus blocks with required breaks, and a record of every session.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="study-grid">
+          <div class="card timer-card tilt-card">
+            <div class="timer-top">
+              <span class="timer-phase" id="studyPhase">Ready to focus</span>
+              <span class="timer-link" id="studyTaskLabel">No task linked</span>
+            </div>
+
+            <div class="timer-face" id="timerFace">
+              <svg class="timer-svg" viewBox="0 0 200 200" aria-hidden="true">
+                <circle class="timer-track" cx="100" cy="100" r="88" />
+                <circle class="timer-progress" id="timerProgress" cx="100" cy="100" r="88" />
+              </svg>
+              <div class="timer-readout">
+                <span id="timerTime" role="timer" aria-live="off">25:00</span>
+                <small id="timerCaption">Focus block</small>
+              </div>
+            </div>
+
+            <div class="preset-row" id="studyPresets" role="group" aria-label="Study session length">
+              <button data-min="25" class="active">25 min</button>
+              <button data-min="45">45 min</button>
+              <button data-min="60">60 min</button>
+              <button data-min="90">90 min</button>
+            </div>
+
+            <div class="timer-actions">
+              <button class="btn-dark" id="studyStart">Start focus</button>
+              <button class="btn-ghost" id="studyPause" disabled>Pause</button>
+              <button class="btn-ghost" id="studyReset">Reset</button>
+            </div>
+
+            <div class="grid-2 timer-fields">
+              <label class="field">
+                <span>Break length</span>
+                <select id="breakLength">
+                  <option value="5" selected>5 min</option>
+                  <option value="10">10 min</option>
+                  <option value="15">15 min</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Link a task <em>optional</em></span>
+                <select id="studyTaskSelect">
+                  <option value="">No task</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="card study-stats-card tilt-card">
+            <div class="study-stats">
+              <div class="study-stat"><strong id="studyToday">0</strong><span>Minutes today</span></div>
+              <div class="study-stat"><strong id="studyWeek">0</strong><span>Minutes this week</span></div>
+              <div class="study-stat"><strong id="studyCount">0</strong><span>Sessions this week</span></div>
+              <div class="study-stat"><strong id="studyStreak">0</strong><span>Day streak</span></div>
+            </div>
+
+            <div class="session-head">
+              <h3>Recent sessions</h3>
+              <button class="link-btn" id="clearSessions">Clear history</button>
+            </div>
+            <div class="session-list" id="sessionList"></div>
+          </div>
+
+          <div class="card notes-card">
+            <div class="session-head">
+              <h3>Study note photos</h3>
+              <span class="muted" id="notesCount">0 photos</span>
+            </div>
+            <p class="panel-sub">Capture handwritten notes, whiteboards or diagrams and keep them beside your focus timer.</p>
+            <label class="btn-ghost notes-upload">
+              Add photos
+              <input type="file" id="notePhotoInput" accept="image/*" multiple hidden />
+            </label>
+            <div class="note-grid" id="noteGrid"></div>
+            <div class="empty note-empty" id="noteEmpty">
+              <p>No note photos yet.</p>
+              <span>Up to 8 images, stored privately in this browser.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= WEEKLY REVIEW ================= -->
+      <section class="panel view" id="review" data-view-panel="review">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.2 5.5L20 11l-5.8 2.5L12 19l-2.2-5.5L4 11l5.8-2.5L12 3Z"/><path d="M5 21h14"/></svg>
+            </span>
+            <div>
+              <p class="eyebrow">Your week in view</p>
+              <h2>Weekly review</h2>
+              <p class="panel-sub">What you did, how long you focused, and your best deed.</p>
+            </div>
+          </div>
+          <button class="btn-ghost" id="readWeek">Read it aloud</button>
+        </div>
+
+        <div class="review-grid">
+          <div class="card review-card deed-card tilt-card">
+            <p class="eyebrow">Best deed this week</p>
+            <h3 id="bestDeedTitle">No wins logged yet</h3>
+            <p class="review-meta" id="bestDeedMeta">Complete a task and it will be celebrated here.</p>
+          </div>
+          <div class="card review-card review-stat tilt-card">
+            <strong id="weekCompleted">0</strong>
+            <span>Tasks completed</span>
+          </div>
+          <div class="card review-card review-stat tilt-card">
+            <strong id="weekFocus">0</strong>
+            <span>Focus minutes</span>
+          </div>
+          <div class="card review-card review-stat tilt-card">
+            <strong id="weekAura">Calm</strong>
+            <span>Week aura</span>
+          </div>
+        </div>
+
+        <div class="card week-log-card">
+          <div class="week-log-head">
+            <h3>What you did this week</h3>
+            <span class="muted" id="weekRange"></span>
+          </div>
+          <div class="week-log" id="weekLog"></div>
+        </div>
+      </section>
+
+      <!-- ================= UPCOMING ================= -->
+      <section class="panel view" id="upcoming" data-view-panel="upcoming">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg>
+            </span>
+            <div>
+              <p class="eyebrow">The months ahead</p>
+              <h2>Upcoming commitments</h2>
+              <p class="panel-sub">Your dues and commitments grouped by month.</p>
+            </div>
+          </div>
+        </div>
+        <div class="month-grid" id="monthGrid"></div>
+      </section>
+
+      <!-- ================= COMMUNITY ================= -->
+      <section class="panel view" id="community" data-view-panel="community">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M15 20a5 5 0 0 1 6-4.9"/></svg>
+            </span>
+            <div>
+              <p class="eyebrow">Better together</p>
+              <h2>Community</h2>
+              <p class="panel-sub">Share progress, join study jams and talk with people who care about the same things.</p>
+            </div>
+          </div>
+          <span class="local-badge" title="This preview stores community data on your device">Local preview</span>
+        </div>
+
+        <p class="local-note">
+          Community is a local preview for now. Posts, jams and chats are saved in this browser.
+          Connect a backend to make them shared between people.
+        </p>
+
+        <div class="community-grid">
+          <div class="card feed-card">
+            <div class="session-head">
+              <h3>Community feed</h3>
+              <span class="muted" id="feedCount">0 posts</span>
+            </div>
+            <form class="post-form" id="postForm">
+              <label class="field">
+                <span>Share something</span>
+                <textarea id="postText" rows="3" maxlength="400" placeholder="A win, a question, or a focus tip…" required></textarea>
+              </label>
+              <button class="btn-dark" type="submit">Post to community</button>
+            </form>
+            <div class="post-list" id="postList"></div>
+          </div>
+
+          <div class="community-side">
+            <div class="card jam-card">
+              <div class="session-head">
+                <h3>Study jams</h3>
+                <span class="muted">Plan a session</span>
+              </div>
+              <form id="jamForm" class="jam-form">
+                <label class="field">
+                  <span>Topic</span>
+                  <input id="jamTopic" maxlength="80" placeholder="e.g. Calculus revision" required />
+                </label>
+                <label class="field">
+                  <span>When</span>
+                  <input id="jamWhen" type="datetime-local" required />
+                </label>
+                <button class="btn-dark w-full" type="submit">Create jam</button>
+              </form>
+              <div class="jam-list" id="jamList"></div>
+            </div>
+
+            <div class="card group-card">
+              <div class="session-head">
+                <h3>Interest groups</h3>
+                <span class="muted" id="groupCount">0 joined</span>
+              </div>
+              <div class="group-list" id="groupList"></div>
+            </div>
+
+            <div class="card chat-card">
+              <div class="session-head">
+                <h3>Group chat</h3>
+                <span class="muted">Local</span>
+              </div>
+              <div class="room-tabs" id="roomTabs" role="tablist" aria-label="Community chat rooms"></div>
+              <div class="chat-log" id="chatLog" aria-live="polite"></div>
+              <form class="chat-form" id="chatForm">
+                <input id="chatInput" maxlength="240" placeholder="Write to the room…" aria-label="Chat message" required />
+                <button class="btn-dark" type="submit">Send</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PERSONAL SPACE ================= -->
+      <section class="panel view" id="wellbeing" data-view-panel="wellbeing">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 15.6 12 20 12 20Z"/></svg>
+            </span>
+            <div>
+              <p class="eyebrow">Just for you</p>
+              <h2>Personal space</h2>
+              <p class="panel-sub">A private corner to check in with yourself, breathe, and talk things through.</p>
+            </div>
+          </div>
+          <span class="local-badge">Private to this browser</span>
+        </div>
+
+        <div class="wellbeing-grid">
+          <div class="card mood-card">
+            <h3>How are you feeling today?</h3>
+            <div class="mood-choices" id="moodChoices">
+              <button type="button" data-mood="calm">Calm</button>
+              <button type="button" data-mood="okay">Okay</button>
+              <button type="button" data-mood="low">Low</button>
+              <button type="button" data-mood="anxious">Anxious</button>
+              <button type="button" data-mood="energised">Energised</button>
+            </div>
+            <p class="mood-note" id="moodNote">Pick a mood to check in. No one else can see this.</p>
+          </div>
+
+          <div class="card breath-card">
+            <h3>Breathe with me</h3>
+            <div class="breath-circle" id="breathCircle" data-phase="idle">
+              <span id="breathLabel">Ready</span>
+            </div>
+            <button class="btn-ghost" id="breathStart" type="button">Start 4-4-4 breathing</button>
+          </div>
+
+          <div class="card buddy-card">
+            <div class="session-head">
+              <h3>Talk it out</h3>
+              <span class="muted">Private chat</span>
+            </div>
+            <div class="buddy-log" id="buddyLog" aria-live="polite"></div>
+            <form class="chat-form" id="buddyForm">
+              <input id="buddyInput" maxlength="500" placeholder="What's on your mind?" aria-label="Message Nova" required />
+              <button class="btn-dark" type="submit">Send</button>
+            </form>
+            <p class="crisis-note">
+              Nova is a supportive companion, not a therapist. If you are in crisis or in
+              immediate danger, contact your local emergency number or a crisis line
+              (988 in the US, or findahelpline.com).
+            </p>
+          </div>
+
+          <div class="card journal-card">
+            <div class="session-head">
+              <h3>Private journal</h3>
+              <span class="muted" id="journalCount">0 entries</span>
+            </div>
+            <form id="journalForm">
+              <label class="field">
+                <span>Today's reflection</span>
+                <textarea id="journalText" rows="3" maxlength="800" placeholder="What's taking up space in your mind?" required></textarea>
+              </label>
+              <button class="btn-dark" type="submit">Save entry</button>
+            </form>
+            <div class="journal-list" id="journalList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PROFILE ================= -->
+      <section class="panel view" id="profile" data-view-panel="profile">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            </span>
+            <div>
+              <p class="eyebrow">Your space</p>
+              <h2>Profile</h2>
+              <p class="panel-sub">Set how Clarity greets you, adjust text size, and see your aura grow.</p>
+            </div>
+          </div>
+          <button class="btn-ghost" type="button" data-view-link="community">Visit community</button>
+        </div>
+
+        <div class="profile-grid">
+          <form class="card profile-card" id="profileForm">
+            <div class="profile-identity">
+              <span class="profile-big-avatar" id="profileBigAvatar" aria-hidden="true">✦</span>
+              <div>
+                <h3 id="profileNameDisplay">Your profile</h3>
+                <p id="profileLevel">Calm · 0 aura points</p>
+              </div>
+            </div>
+
+            <label class="field">
+              <span>Display name</span>
+              <input id="profileNameInput" maxlength="40" placeholder="e.g. Acer" />
+            </label>
+
+            <label class="field">
+              <span>Focus word <em>optional</em></span>
+              <input id="profileFocusInput" maxlength="30" placeholder="e.g. Steady progress" />
+            </label>
+
+            <fieldset class="picker">
+              <legend>Avatar symbol</legend>
+              <div class="symbol-choices" id="symbolChoices"></div>
+            </fieldset>
+
+            <fieldset class="picker">
+              <legend>Text size</legend>
+              <div class="size-choices" id="sizeChoices">
+                <button type="button" data-size="standard">Standard</button>
+                <button type="button" data-size="large">Large</button>
+                <button type="button" data-size="xlarge">Extra large</button>
+              </div>
+            </fieldset>
+
+            <button class="btn-dark w-full" type="submit">Save profile</button>
+          </form>
+
+          <div class="profile-side">
+            <div class="card aura-card">
+              <div class="aura-card-head">
+                <div>
+                  <p class="eyebrow">Aura points</p>
+                  <strong id="profileAuraPoints">0</strong>
+                </div>
+                <span class="aura-level" id="profileAuraLevel">Calm</span>
+              </div>
+              <div class="aura-meter" aria-hidden="true"><span id="auraMeterFill"></span></div>
+              <p class="muted" id="auraNext">50 points to Steady.</p>
+              <div class="aura-breakdown">
+                <div><strong id="profileTasksDone">0</strong><span>Tasks completed</span></div>
+                <div><strong id="profileFocusMinutes">0</strong><span>Focus minutes</span></div>
+                <div><strong id="profileJournalCount">0</strong><span>Journal entries</span></div>
+                <div><strong id="profilePostCount">0</strong><span>Community posts</span></div>
+              </div>
+            </div>
+
+            <div class="card interest-card">
+              <div class="session-head">
+                <h3>Interests</h3>
+                <span class="muted">Used in community</span>
+              </div>
+              <div class="interest-list" id="interestList">
+                <label><input type="checkbox" value="Study together" /> Study together</label>
+                <label><input type="checkbox" value="Focus sprints" /> Focus sprints</label>
+                <label><input type="checkbox" value="Exam prep" /> Exam prep</label>
+                <label><input type="checkbox" value="Creative work" /> Creative work</label>
+                <label><input type="checkbox" value="Fitness buddies" /> Fitness buddies</label>
+                <label><input type="checkbox" value="Career growth" /> Career growth</label>
+                <label><input type="checkbox" value="Mindfulness" /> Mindfulness</label>
+                <label><input type="checkbox" value="Book club" /> Book club</label>
+              </div>
+              <button class="btn-ghost" type="button" data-view-link="community">Find your groups</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HOW IT WORKS ================= -->
+      <section class="panel view how" id="how" data-view-panel="planner">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.2 5.5L20 11l-5.8 2.5L12 19l-2.2-5.5L4 11l5.8-2.5L12 3Z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8L19 17Z"/></svg>
+            </span>
+            <div>
+              <p class="eyebrow">Simple by design</p>
+              <h2>How Clarity works</h2>
+            </div>
+          </div>
+        </div>
+        <div class="how-grid">
+          <article class="how-card">
+            <span class="how-num">01</span>
+            <h3>Capture</h3>
+            <p>Add a task in seconds or simply tell the assistant what you need to do.</p>
+          </article>
+          <article class="how-card">
+            <span class="how-num">02</span>
+            <h3>Organise</h3>
+            <p>Set priorities, categories and due dates. Your commitments are grouped automatically.</p>
+          </article>
+          <article class="how-card">
+            <span class="how-num">03</span>
+            <h3>Follow through</h3>
+            <p>Review reminders, tick tasks off, and let the assistant plan your day.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <strong>Clarity<span class="brand-mark">®</span></strong>
+        <p>Calm planning for clearer days.</p>
+      </div>
+      <div class="footer-links">
+        <button data-scroll="planner">Planner</button>
+        <button data-scroll="reminders">Reminders</button>
+        <button data-scroll="pending">Pending</button>
+        <button data-scroll="study">Study</button>
+        <button data-scroll="review">Review</button>
+        <button data-scroll="upcoming">Upcoming</button>
+        <button id="footerSettings">Assistant settings</button>
+      </div>
+      <p class="footer-note">Your data stays in this browser. No account required.</p>
+    </footer>
+  </div>
+
+  <!-- ================= VOICE ASSISTANT ================= -->
+  <button class="voice-fab" id="voiceFab" aria-label="Open the Nova assistant">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
+  </button>
+
+  <aside class="voice-panel" id="voicePanel" aria-hidden="true" aria-label="Nova assistant" inert>
+    <div class="voice-head">
+      <div class="voice-id">
+        <span class="voice-dot" id="voiceDot"></span>
+        <div>
+          <strong>Nova Assistant</strong>
+          <span id="voiceState">Ready to help</span>
+        </div>
+      </div>
+      <button class="icon-btn" id="voiceClose" aria-label="Close assistant">✕</button>
+    </div>
+
+    <div class="voice-body">
+      <div class="transcript" id="transcript">Tap the microphone and speak, or type a command below.</div>
+      <div class="assistant-note" id="assistantNote" hidden></div>
+
+      <div class="voice-mic-row">
+        <button class="mic-btn" id="micBtn" aria-label="Start listening">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
+        </button>
+        <span id="voiceHint">Tap to speak</span>
+      </div>
+
+      <form class="voice-input" id="voiceForm">
+        <input id="voiceText" placeholder="Type a command…" aria-label="Type a command" />
+        <button type="submit" class="btn-dark">Send</button>
+      </form>
+
+      <div class="chips" id="voiceChips">
+        <button data-cmd="What's due this week?">What's due?</button>
+        <button data-cmd="Show pending tasks">Pending</button>
+        <button data-cmd="Start a 25 minute study session">Study 25</button>
+        <button data-cmd="What did I do this week?">My week</button>
+        <button data-cmd="Plan my day">Plan my day</button>
+        <button data-cmd="Add task prepare the report due tomorrow high priority work">Add a task</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= SETTINGS MODAL ================= -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <h3 id="settingsTitle">Assistant settings</h3>
+        <button class="icon-btn" id="settingsClose" aria-label="Close settings">✕</button>
+      </div>
+      <p class="modal-desc">
+        Nova handles task commands entirely in your browser. To enable free-form
+        planning and conversation, connect an AI model.
+      </p>
+
+      <label class="field">
+        <span>API endpoint</span>
+        <input id="aiEndpoint" placeholder="https://api.openai.com/v1/chat/completions" />
+      </label>
+      <label class="field">
+        <span>Model</span>
+        <input id="aiModel" placeholder="gpt-4o-mini" />
+      </label>
+      <label class="field">
+        <span>API key</span>
+        <input id="aiKey" type="password" placeholder="sk-…" />
+      </label>
+
+      <div class="modal-actions">
+        <button class="btn-ghost" id="aiClear">Clear</button>
+        <button class="btn-dark" id="aiSave">Save settings</button>
+      </div>
+
+      <p class="modal-note">
+        Works with any OpenAI-compatible endpoint. For fully local processing you can
+        point this at an Ollama server (for example
+        <code>http://localhost:11434/v1/chat/completions</code> with model
+        <code>llama3.2</code>) when using Clarity on your own machine. Keys are stored
+        only in this browser.
+      </p>
+    </div>
+  </div>
+
+  <!-- ================= NOTE LIGHTBOX ================= -->
+  <div class="modal-backdrop" id="noteLightbox" hidden>
+    <div class="modal note-lightbox" role="dialog" aria-modal="true" aria-labelledby="noteLightboxTitle">
+      <div class="modal-head">
+        <h3 id="noteLightboxTitle">Study note</h3>
+        <button class="icon-btn" id="noteLightboxClose" aria-label="Close photo">✕</button>
+      </div>
+      <img id="noteLightboxImg" alt="" />
+      <div class="modal-actions">
+        <button class="btn-ghost" id="noteLightboxDelete">Delete photo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
